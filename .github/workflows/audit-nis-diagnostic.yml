@@ -1,6 +1,7 @@
 name: audit-nis-diagnostic
 on:
-  workflow_dispatch:
+  push:
+    branches: [audit-nis-diagnostic]
 jobs:
   diag:
     runs-on: ubuntu-24.04
