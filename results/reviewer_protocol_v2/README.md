@@ -61,6 +61,10 @@ Regenerate the tables from the raw files:
 
     python results/reviewer_protocol_v2/scripts/analyze_v2.py
 
+Independently recompute the adjusted-detection table from raw outputs (exit 0 on pass):
+
+    python results/reviewer_protocol_v2/scripts/verify_adjusted.py
+
 Run the checks:
 
     python -m pytest -q tests
@@ -123,6 +127,13 @@ Detectors:
 
 Summary statistics across the five seeds are means and standard deviations (`*_sd`).
 
+Independent verification of the adjusted metrics: `scripts/verify_adjusted.py` recomputes every
+attack-cell row of `v2_adjusted_detection.csv` directly from `raw_npz` (it does not import
+`analyze_v2.py`). All 3,200 rows (20 runs x 5 attack classes x 4 tiers x 8 detectors, 10 sequences
+per cell, 24 benign reference sequences per run) match the committed CSV to within 1e-16. The
+640 `benign_load` control rows in the CSV are excluded because that class is a control, not an
+attack.
+
 ## 7. Outputs
 
 - `raw_npz/case<N>_<seed>.npz` (20 files): 33 arrays per run, including per-cycle
@@ -142,7 +153,7 @@ Summary statistics across the five seeds are means and standard deviations (`*_s
 
 ## 8. Expected outputs and validation checks
 
-Checks performed by the test suite (all 121 pass at the verified commit):
+Checks performed by the reviewer-protocol v2 tests (121 of the 141 tests in the full suite; the other 20 are the pre-existing tests). All pass on the verified commit and on the CI run:
 
 - Each of the 20 raw files has 264 sequences of 200 cycles, with the correct warm-up.
 - Onsets are in {40, 60, 80} for attack and control sequences, and -1 for benign sequences.
@@ -153,9 +164,16 @@ Checks performed by the test suite (all 121 pass at the verified commit):
   case118 1.0020, case14 1.0014, case30 1.0011, case9 0.9981.
 - case9 seed 2026 regenerated from scratch: discrete arrays match exactly, and continuous arrays
   match within rtol 1e-9 and atol 1e-11. On the development machine all 33 arrays were bit-identical.
-  On the GitHub Actions runner (Ubuntu, Python 3.13, the pins in Section 1) the first CI run found
-  last-bit differences in the continuous arrays, so the test uses the tolerance above. The size
-  of the CI difference was not measured.
+  On the GitHub Actions runner (Ubuntu 24.04, Python 3.13.18, the pins in Section 1) the first CI
+  run found last-bit differences in the continuous arrays, so the test uses the tolerance above.
+  Measured on the runner (two independent runners, identical numbers):
+  `nis` max absolute difference 7.37e-11, max relative 3.68e-13, 52,689 of 52,800 values differ;
+  `g` max absolute 1.02e-10; `s_comp` 1.25e-13; `theta` 8.45e-13; discrete arrays and `a_*`/`d_*`
+  alarms are identical. Cause: OpenBLAS kernel selection. Forcing `OPENBLAS_CORETYPE=SkylakeX`
+  on the development machine reproduces the runner's numbers exactly. `Haswell` and `Zen` reproduce
+  the committed files bit-for-bit, and `Sandybridge` gives larger differences. The tolerance is
+  therefore a property of the BLAS kernel, not of the detector. Margin at the test tolerance
+  (rtol 1e-9, atol 1e-11): the worst array uses 14% of the allowed tolerance (`g`).
 
 Reference values from the committed tables (mean over five seeds):
 

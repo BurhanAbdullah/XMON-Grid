@@ -30,5 +30,8 @@ jobs:
       - name: Regenerate v2 tables from committed raw outputs
         run: python results/reviewer_protocol_v2/scripts/analyze_v2.py
 
+      - name: Independently recompute adjusted detection from raw outputs
+        run: python results/reviewer_protocol_v2/scripts/verify_adjusted.py
+
       - name: Fail if regenerated tables differ from committed tables
         run: git diff --exit-code -- results/reviewer_protocol_v2/tables
