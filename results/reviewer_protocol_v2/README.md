@@ -10,7 +10,7 @@ It makes no claim that the detector outperforms the baselines beyond what the ta
 
 ## 1. Environment
 
-Verified environment (the one that reproduces the committed raw files bit-for-bit):
+Verified environment (on the development machine it reproduces the committed raw files bit-for-bit; on a hosted GitHub Actions runner the same pins gave last-bit differences in continuous outputs, see Section 8):
 
 | Package       | Version |
 |---------------|---------|
@@ -151,7 +151,11 @@ Checks performed by the test suite (all 121 pass at the verified commit):
 - Vote consistency: `d_k2 = (a_nis + a_cusum + a_jit >= 2)` and `d_k1 = (votes >= 1)`, for every cycle.
 - Benign NIS/m lies within 0.95 to 1.05 for every run. Across seeds the means are
   case118 1.0020, case14 1.0014, case30 1.0011, case9 0.9981.
-- case9 seed 2026 regenerated from scratch matches the committed file for all arrays.
+- case9 seed 2026 regenerated from scratch: discrete arrays match exactly, and continuous arrays
+  match within rtol 1e-9 and atol 1e-11. On the development machine all 33 arrays were bit-identical.
+  On the GitHub Actions runner (Ubuntu, Python 3.13, the pins in Section 1) the first CI run found
+  last-bit differences in the continuous arrays, so the test uses the tolerance above. The size
+  of the CI difference was not measured.
 
 Reference values from the committed tables (mean over five seeds):
 
@@ -192,11 +196,11 @@ Limitations visible in the results:
 
 ## 10. Reproducibility status
 
-Regenerated from source in the verified environment (Section 1) and compared with the committed
+Regenerated from source on the development machine (Section 1) and compared with the committed
 `raw_npz` file, array by array, for all 33 keys:
 
-- Reproduced, all 33 arrays identical: case9 seeds 2026 to 2030, case14 seeds 2026 to 2030,
-  case30 seeds 2026 to 2030, case118 seed 2026 (16 of 20 runs).
+- Reproduced, all 33 arrays bit-identical: case9 seeds 2026 to 2030, case14 seeds 2026 to 2030,
+  case30 seeds 2026 to 2030, case118 seed 2026 (16 of 20 runs). The CI runner was not used for these comparisons.
 - Not re-executed: case118 seeds 2027, 2028, 2029, 2030. Each takes about 26 minutes
   (1570 s for seed 2026). Their committed files pass the integrity and vote-consistency tests
   but have not been regenerated and compared. Run the command in Section 3 to check them.

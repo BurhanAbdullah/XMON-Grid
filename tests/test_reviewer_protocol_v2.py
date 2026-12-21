@@ -107,7 +107,14 @@ def test_no_nonfinite_values(name):
 
 
 def test_determinism_case9_seed2026_regenerated(tmp_path):
-    """Regenerate case9 seed 2026 and require every array to match the committed file."""
+    """Regenerate case9 seed 2026 and compare every array with the committed file.
+
+    Discrete arrays (labels, alarms, onsets, counts) must match exactly.
+    Continuous arrays must match to a tight tolerance: bit-for-bit equality
+    was observed on one development machine, but a hosted CI runner produced
+    last-bit differences in the floating-point output, so exact equality is
+    not portable across platforms.
+    """
     out = tmp_path / "case9_2026.npz"
     subprocess.run(
         [sys.executable, str(RUNNER), "case9", "2026", str(out), "10"],
@@ -121,6 +128,8 @@ def test_determinism_case9_seed2026_regenerated(tmp_path):
     for key in committed.files:
         a, b = fresh[key], committed[key]
         if a.dtype.kind == "f":
-            assert np.array_equal(a, b, equal_nan=True), key
+            assert np.allclose(a, b, rtol=1e-9, atol=1e-11, equal_nan=True), (
+                f"{key}: max abs diff {np.nanmax(np.abs(a - b)):.3e}"
+            )
         else:
             assert np.array_equal(a, b), key

@@ -1,5 +1,7 @@
-# Environment that reproduces the committed reviewer-protocol v2 raw outputs
-# bit-for-bit (verified for case9 seed 2026: all 33 arrays identical).
+# Environment used to generate and verify the committed reviewer-protocol v2
+# raw outputs. On the development machine, all 33 arrays for case9 seed 2026
+# were bit-identical. On a GitHub Actions Ubuntu runner, continuous outputs
+# differed in the last bits, so cross-platform checks use a tight tolerance.
 # Python 3.13.
 #
 # NOTE: the top-level requirements.txt pins numpy==1.26.4 and pypower==5.1.19.
