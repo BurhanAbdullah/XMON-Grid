@@ -24,7 +24,7 @@ Usage: python3 run_v2.py CASE SEED OUT_NPZ [NSEQ]
 import sys, os, time
 import numpy as np
 
-REPO = "/home/claude/work/repo"
+REPO = os.environ.get("XMON_REPO") or os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", ".."))
 sys.path.insert(0, REPO)
 os.chdir(REPO)
 from core.xmon_model import XMONGridModel

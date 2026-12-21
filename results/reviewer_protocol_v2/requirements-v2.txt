@@ -1,0 +1,15 @@
+# Environment that reproduces the committed reviewer-protocol v2 raw outputs
+# bit-for-bit (verified for case9 seed 2026: all 33 arrays identical).
+# Python 3.13.
+#
+# NOTE: the top-level requirements.txt pins numpy==1.26.4 and pypower==5.1.19.
+# In that older environment the discrete outputs (labels, alarms) are identical,
+# but continuous statistics differ by up to ~3e-10. Use this file to reproduce
+# the committed files exactly.
+numpy==2.5.3
+scipy==1.18.1
+scikit-learn==1.9.1
+matplotlib==3.11.2
+pypower==5.1.21
+pandas==3.0.5
+pytest==9.1.1
