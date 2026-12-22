@@ -7,7 +7,7 @@
 | Defect and repair in `core/data_pipeline.py::_nominal_state` | Fixed in commit `9aeeee5`; regression tests `tests/test_reference_angle.py` (13 passed) |
 | Control: unaffected case9 seed 2026 re-run from the current core | Reproduces `results/reviewer_protocol_v2/raw_npz/case9_2026.npz` within tolerance (no differing arrays) |
 | State against PYPOWER (nominal and four outage states, all cases) | DONE, `state_validation.csv`, all valid |
-| v2 protocol re-run, case118, seeds 2026-2030, 10 sequences per cell | see `historical_vs_corrected_v2.csv` and `COMPARISON.md` |
+| v2 protocol re-run, case118, seeds 2026-2030, 10 sequences per cell | DONE, `raw_npz/`, `historical_vs_corrected_v2.csv`, `COMPARISON.md` |
 | Matched-FPR, measurement-set and attack case118 files | Already produced from the corrected state, `provenance_case118.csv` |
 | Weight sensitivity | `weight_sensitivity_independent/` uses the matched-FPR files above and is valid; `weight_sensitivity/` and `component_contribution/` use v2 data and their case118 rows are superseded |
 | Flat-start protocol (Tables VI, Fig. 8 of the revision) | DONE, `flat_start_protocol_k2.csv` |
