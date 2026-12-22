@@ -157,9 +157,9 @@ def evaluate():
                     evrows.append((case, seed, cn, t, r.detector, r.target_type, r.nominal_target, int(q.sum()),
                                    int(det[q].sum()), p, 1 - p, adj, np.median(dl) if len(dl) else np.nan,
                                    npost[q].sum() / tot[q].sum(), fa_c, 1000 * fa_c, fa_s, nb, nb * MON))
-            if r.target_type == "per_sequence" and r.nominal_target == 0.10:
+            if r.target_type == "per_sequence":
                 for i in range(len(det)):
-                    seqrows.append((case, seed, i, CLASSES[cls[i]], tier[i], onset[i], r.detector, int(det[i]),
+                    seqrows.append((case, seed, i, CLASSES[cls[i]], tier[i], onset[i], r.nominal_target, r.detector, int(det[i]),
                                     delay[i], npost[i]))
     keys = ["case", "seed", "class", "tier", "detector", "target_type", "nominal_target"]
     pd.DataFrame(calrows, columns=["case", "seed", "detector", "target_type", "nominal_target", "split", "n_sequences",
@@ -170,7 +170,7 @@ def evaluate():
                                               "achieved_cycle_fpr", "false_alarms_per_1000_cycles", "achieved_sequence_fa",
                                               "n_benign_sequences", "n_benign_cycles"])
     ev.to_csv(os.path.join(OUT, "matched_fpr_evaluation.csv"), index=False, float_format="%.10g")
-    pd.DataFrame(seqrows, columns=["case", "seed", "sequence", "class", "tier", "onset", "detector", "detected",
+    pd.DataFrame(seqrows, columns=["case", "seed", "sequence", "class", "tier", "onset", "nominal_target", "detector", "detected",
                                    "delay_cycles", "post_onset_alarm_cycles"]
                  ).to_csv(os.path.join(OUT, "matched_fpr_sequence_metrics.csv"), index=False)
     summarise(ev).to_csv(os.path.join(OUT, "matched_fpr_summary.csv"), index=False, float_format="%.10g")

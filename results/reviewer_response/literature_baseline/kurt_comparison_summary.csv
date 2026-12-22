@@ -1,0 +1,85 @@
+H_scaling,attack,fdi_bound,jamming_variance_low,detector,n_sequences,detection_mean,detection_sd,mean_delay,mean_delay_sd,achieved_sequence_fa
+incidence,fdi,0.02,0,Kurt et al. generalised CUSUM,2000,1,0,0.8685,0.03291086447,0.0475
+incidence,fdi,0.02,0,Kurt et al. non-parametric CUSUM,2000,0.9985,0.001369306394,43.31364035,0.793333876,0.053
+incidence,fdi,0.02,0,NIS (single cycle),2000,1,0,2.939,0.2857588581,0.052
+incidence,fdi,0.02,0,CUSUM on NIS,2000,1,0,2.476,0.1554991961,0.0415
+incidence,fdi,0.02,0,EWMA on NIS,2000,1,0,2.2695,0.0727882202,0.0355
+incidence,fdi,0.02,0,Leaky accumulator (no timing),2000,1,0,4.338,0.1896575862,0.045
+incidence,fdi,0.01,0,Kurt et al. generalised CUSUM,2000,0.977,0.008732124598,25.01978418,1.417425774,0.0475
+incidence,fdi,0.01,0,Kurt et al. non-parametric CUSUM,2000,0.25,0.02298097039,62.12521442,3.970157094,0.053
+incidence,fdi,0.01,0,NIS (single cycle),2000,0.499,0.08294576541,42.54474338,2.145768438,0.052
+incidence,fdi,0.01,0,CUSUM on NIS,2000,0.993,0.003259601203,23.94194557,2.425215935,0.0415
+incidence,fdi,0.01,0,EWMA on NIS,2000,0.9755,0.007786205751,27.78990821,0.9461232649,0.0355
+incidence,fdi,0.01,0,Leaky accumulator (no timing),2000,0.996,0.002850438563,22.95553818,1.277982168,0.045
+incidence,fdi,0.005,0,Kurt et al. generalised CUSUM,2000,0.1835,0.02781636209,47.12545369,2.613340379,0.0475
+incidence,fdi,0.005,0,Kurt et al. non-parametric CUSUM,2000,0.082,0.009253377762,57.30896465,6.255058017,0.053
+incidence,fdi,0.005,0,NIS (single cycle),2000,0.104,0.02322444832,46.2159487,2.877941238,0.052
+incidence,fdi,0.005,0,CUSUM on NIS,2000,0.1945,0.05452636977,48.53240466,2.883503805,0.0415
+incidence,fdi,0.005,0,EWMA on NIS,2000,0.179,0.006519202405,47.85829912,4.034442189,0.0355
+incidence,fdi,0.005,0,Leaky accumulator (no timing),2000,0.228,0.04028802552,48.57331175,1.174236275,0.045
+incidence,jamming,0,0.0002,Kurt et al. generalised CUSUM,2000,1,0,0.551,0.0450555213,0.0475
+incidence,jamming,0,0.0002,Kurt et al. non-parametric CUSUM,2000,1,0,25.6655,0.3833870433,0.053
+incidence,jamming,0,0.0002,NIS (single cycle),2000,1,0,0.018,0.006471089553,0.052
+incidence,jamming,0,0.0002,CUSUM on NIS,2000,1,0,0.1425,0.02586020108,0.0415
+incidence,jamming,0,0.0002,EWMA on NIS,2000,1,0,0.113,0.02341206954,0.0355
+incidence,jamming,0,0.0002,Leaky accumulator (no timing),2000,1,0,1.5335,0.1504534812,0.045
+incidence,jamming,0,5e-05,Kurt et al. generalised CUSUM,2000,0.6065,0.04068169121,41.29315515,3.076009869,0.0475
+incidence,jamming,0,5e-05,Kurt et al. non-parametric CUSUM,2000,0.557,0.03813626883,65.23314343,1.112994222,0.053
+incidence,jamming,0,5e-05,NIS (single cycle),2000,1,0,3.609,0.4753702504,0.052
+incidence,jamming,0,5e-05,CUSUM on NIS,2000,1,0,2.565,0.1945266691,0.0415
+incidence,jamming,0,5e-05,EWMA on NIS,2000,1,0,2.334,0.08178859945,0.0355
+incidence,jamming,0,5e-05,Leaky accumulator (no timing),2000,1,0,4.441,0.2147280257,0.045
+incidence,hybrid,0.02,0.0002,Kurt et al. generalised CUSUM,2000,1,0,0.0815,0.006982120022,0.0475
+incidence,hybrid,0.02,0.0002,Kurt et al. non-parametric CUSUM,2000,1,0,16.839,0.2312574323,0.053
+incidence,hybrid,0.02,0.0002,NIS (single cycle),2000,1,0,0.003,0.003259601203,0.052
+incidence,hybrid,0.02,0.0002,CUSUM on NIS,2000,1,0,0.0405,0.01995306994,0.0415
+incidence,hybrid,0.02,0.0002,EWMA on NIS,2000,1,0,0.028,0.005700877125,0.0355
+incidence,hybrid,0.02,0.0002,Leaky accumulator (no timing),2000,1,0,1.3075,0.1677516766,0.045
+incidence,hybrid,0.005,5e-05,Kurt et al. generalised CUSUM,2000,0.8885,0.02997915943,33.22203698,1.183621307,0.0475
+incidence,hybrid,0.005,5e-05,Kurt et al. non-parametric CUSUM,2000,0.7,0.02598076211,64.49384372,1.458705803,0.053
+incidence,hybrid,0.005,5e-05,NIS (single cycle),2000,1,0,3.218,0.3610202557,0.052
+incidence,hybrid,0.005,5e-05,CUSUM on NIS,2000,1,0,2.3515,0.2097438914,0.0415
+incidence,hybrid,0.005,5e-05,EWMA on NIS,2000,1,0,2.1355,0.05227332015,0.0355
+incidence,hybrid,0.005,5e-05,Leaky accumulator (no timing),2000,1,0,4.176,0.2384363123,0.045
+susceptance,fdi,0.02,0,Kurt et al. generalised CUSUM,2000,1,0,25.0205,0.314714156,0.034
+susceptance,fdi,0.02,0,Kurt et al. non-parametric CUSUM,2000,0.06,0.01551209206,53.47673395,7.6678433,0.052
+susceptance,fdi,0.02,0,NIS (single cycle),2000,1,0,4.408,0.1781186402,0.0475
+susceptance,fdi,0.02,0,CUSUM on NIS,2000,1,0,2.987,0.1691837019,0.057
+susceptance,fdi,0.02,0,EWMA on NIS,2000,1,0,2.811,0.2269815521,0.0525
+susceptance,fdi,0.02,0,Leaky accumulator (no timing),2000,1,0,4.877,0.3724890938,0.0645
+susceptance,fdi,0.01,0,Kurt et al. generalised CUSUM,2000,1,0,61.361,1.134447277,0.034
+susceptance,fdi,0.01,0,Kurt et al. non-parametric CUSUM,2000,0.0575,0.01425219281,54.15309445,6.381459445,0.052
+susceptance,fdi,0.01,0,NIS (single cycle),2000,0.3635,0.04702393008,45.71856106,1.930964333,0.0475
+susceptance,fdi,0.01,0,CUSUM on NIS,2000,0.9625,0.01446979613,30.13328598,1.584528288,0.057
+susceptance,fdi,0.01,0,EWMA on NIS,2000,0.9185,0.04200446405,32.67922262,3.348820992,0.0525
+susceptance,fdi,0.01,0,Leaky accumulator (no timing),2000,0.9765,0.01054751155,28.47053085,2.295341078,0.0645
+susceptance,fdi,0.005,0,Kurt et al. generalised CUSUM,2000,0.672,0.07823042886,91.35372707,0.7894545348,0.034
+susceptance,fdi,0.005,0,Kurt et al. non-parametric CUSUM,2000,0.0505,0.009746794345,51.70722222,4.756947324,0.052
+susceptance,fdi,0.005,0,NIS (single cycle),2000,0.0825,0.01224744871,50.15744232,6.643049688,0.0475
+susceptance,fdi,0.005,0,CUSUM on NIS,2000,0.1765,0.0345778108,50.80596207,3.272565345,0.057
+susceptance,fdi,0.005,0,EWMA on NIS,2000,0.174,0.06749074011,49.83535878,1.921973633,0.0525
+susceptance,fdi,0.005,0,Leaky accumulator (no timing),2000,0.205,0.05396758286,49.45176108,3.097309566,0.0645
+susceptance,jamming,0,0.0002,Kurt et al. generalised CUSUM,2000,1,0,21.461,0.4415724742,0.034
+susceptance,jamming,0,0.0002,Kurt et al. non-parametric CUSUM,2000,0.069,0.007826237921,56.27336658,5.149228409,0.052
+susceptance,jamming,0,0.0002,NIS (single cycle),2000,1,0,0.0285,0.009937303457,0.0475
+susceptance,jamming,0,0.0002,CUSUM on NIS,2000,1,0,0.1595,0.02057000243,0.057
+susceptance,jamming,0,0.0002,EWMA on NIS,2000,1,0,0.1245,0.02087163146,0.0525
+susceptance,jamming,0,0.0002,Leaky accumulator (no timing),2000,1,0,1.498,0.17334395,0.0645
+susceptance,jamming,0,5e-05,Kurt et al. generalised CUSUM,2000,0.9895,0.009905806378,80.05872777,1.051956048,0.034
+susceptance,jamming,0,5e-05,Kurt et al. non-parametric CUSUM,2000,0.051,0.007416198487,50.0278931,5.900510121,0.052
+susceptance,jamming,0,5e-05,NIS (single cycle),2000,1,0,4.0535,0.4234146903,0.0475
+susceptance,jamming,0,5e-05,CUSUM on NIS,2000,1,0,2.576,0.07298544375,0.057
+susceptance,jamming,0,5e-05,EWMA on NIS,2000,1,0,2.379,0.1431520171,0.0525
+susceptance,jamming,0,5e-05,Leaky accumulator (no timing),2000,1,0,4.3985,0.2917436803,0.0645
+susceptance,hybrid,0.02,0.0002,Kurt et al. generalised CUSUM,2000,1,0,12.624,0.2801260877,0.034
+susceptance,hybrid,0.02,0.0002,Kurt et al. non-parametric CUSUM,2000,0.0665,0.01009331462,55.94069295,7.159852976,0.052
+susceptance,hybrid,0.02,0.0002,NIS (single cycle),2000,1,0,0.004,0.003354101966,0.0475
+susceptance,hybrid,0.02,0.0002,CUSUM on NIS,2000,1,0,0.04,0.009185586535,0.057
+susceptance,hybrid,0.02,0.0002,EWMA on NIS,2000,1,0,0.0365,0.01069462482,0.0525
+susceptance,hybrid,0.02,0.0002,Leaky accumulator (no timing),2000,1,0,1.2735,0.173093183,0.0645
+susceptance,hybrid,0.005,5e-05,Kurt et al. generalised CUSUM,2000,0.9995,0.001118033989,69.63281704,1.082976455,0.034
+susceptance,hybrid,0.005,5e-05,Kurt et al. non-parametric CUSUM,2000,0.0575,0.01369306394,53.44075397,8.259079101,0.052
+susceptance,hybrid,0.005,5e-05,NIS (single cycle),2000,1,0,3.4765,0.3017066042,0.0475
+susceptance,hybrid,0.005,5e-05,CUSUM on NIS,2000,1,0,2.323,0.1031140146,0.057
+susceptance,hybrid,0.005,5e-05,EWMA on NIS,2000,1,0,2.1285,0.1154556192,0.0525
+susceptance,hybrid,0.005,5e-05,Leaky accumulator (no timing),2000,1,0,4.159,0.2875576029,0.0645
