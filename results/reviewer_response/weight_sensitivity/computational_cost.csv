@@ -1,0 +1,4 @@
+stage,wall_clock_seconds,runs,configurations,note
+rebuild_and_checks_20_runs,4.7,20,1,"composite rebuild and exact checks from stored arrays; single measurement on the development machine"
+weight_alpha_k_grid,39.3,20,792,"66 simplex weights x 4 alpha x 3 k; single measurement on the development machine"
+total_script,44.0,20,792,"end-to-end composite_analysis.py including output writing; single measurement, no repetition"
