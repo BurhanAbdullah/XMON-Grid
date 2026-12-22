@@ -134,6 +134,9 @@ class Net:
         return z[:, self.rows], H[:, self.rows, :]
 
 
+_LOW = {}
+
+
 def _inv_spd(A):
     if A.shape[-1] < 80:
         M = np.linalg.inv(A)
@@ -144,8 +147,7 @@ def _inv_spd(A):
         if info:
             raise np.linalg.LinAlgError("not positive definite")
         inv, info = lapack.dpotri(c, lower=1, overwrite_c=1)
-        lo = np.tril(inv, -1)
-        out[k] = lo + lo.T + np.diag(np.diag(inv))
+        out[k] = np.where(_LOW.setdefault(A.shape[-1], np.tri(A.shape[-1], k=-1, dtype=bool)), inv, inv.T)
     return out
 
 
