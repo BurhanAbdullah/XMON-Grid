@@ -141,3 +141,17 @@ def test_kurt_hypothesis_costs_are_constrained_minima():
 def test_kurt_statistic_has_negative_drift_without_attack():
     z = kurt_baseline.run(kurt_baseline.h_matrix("incidence"), np.random.default_rng(1), 20)
     assert z[3].mean() < 0 and z[1].mean() / 115 == pytest.approx(1, abs=0.03)
+
+
+def test_realized_false_alarms_match_raw_evaluation_data():
+    """Table V(b): realized false alarms recounted from the raw benign evaluation streams with the frozen NIS thresholds."""
+    d = os.path.join(RR, "matched_fpr"); t = pd.read_csv(os.path.join(d, "matched_fpr_thresholds.csv"), float_precision="round_trip")
+    r = pd.read_csv(os.path.join(d, "realized_false_alarms.csv")).set_index(["case", "detector"])
+    assert (r.n_benign_sequences == 1000).all() and len(r) == 32
+    for case in ("case9", "case14", "case30", "case118"):
+        k = 0
+        for seed in range(2026, 2031):
+            x = np.load(os.path.join(d, "raw_npz", f"{case}_{seed}_eval.npz"))["ben_nis"].astype(float)
+            q = t[(t.case == case) & (t.seed == seed) & (t.detector == "NIS") & (t.target_type == "per_sequence") & (t.nominal_target == 0.05)].threshold.iloc[0]
+            k += sum((x[i, [40, 60, 80][i % 3]:] > q).any() for i in range(len(x)))
+        assert k == r.loc[(case, "NIS")].n_false_alarms

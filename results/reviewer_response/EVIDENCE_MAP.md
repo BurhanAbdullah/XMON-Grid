@@ -8,7 +8,7 @@
 | R2-4 a-e | scenarios | `matched_fpr/matched_fpr_summary.csv`, `scripts/sequences.py` |
 | R2-5 | SCADA timing | `scada_timing/scada_timing_summary.csv`, `scada_timing/scada_assumptions.csv` |
 | R2-6 | coverage, observability | `measurement_sets/*.csv` |
-| R2-7 a-c, R3-5 | metrics, matched false alarms | `matched_fpr/*.csv` |
+| R2-7 a-c, R3-5 | metrics, matched false alarms | `matched_fpr/*.csv`, realized false alarms: `matched_fpr/realized_false_alarms.csv`, `scripts/false_alarm_audit.py` |
 | R2-7d, R3-2 | operating points | `operating_points/*.csv` |
 | R2-7e | weights | `weight_sensitivity_independent/weight_grid_summary.csv` |
 | R2-8, R3-1, R3-4 | fusion | `matched_fpr/matched_fpr_paired_differences.csv` |

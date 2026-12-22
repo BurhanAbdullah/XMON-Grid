@@ -293,7 +293,7 @@ z
     <text style="font-size: 9.4px; font-family: 'Liberation Serif', 'Times New Roman', 'STIXGeneral', serif; text-anchor: middle" x="442.8" y="196.815004" transform="rotate(-0 442.8 196.815004)">detection, delay, recall</text>
    </g>
    <g id="text_22">
-    <text style="font-size: 10.5px; font-family: 'Liberation Serif', 'Times New Roman', 'STIXGeneral', serif; text-anchor: start" x="10.8" y="19.069951" transform="rotate(-0 10.8 19.069951)">(a) Flat-start protocol (start-up analysis only)</text>
+    <text style="font-size: 10.5px; font-family: 'Liberation Serif', 'Times New Roman', 'STIXGeneral', serif; text-anchor: start" x="10.8" y="19.069951" transform="rotate(-0 10.8 19.069951)">(a) Flat-start protocol (start-up analysis)</text>
    </g>
    <g id="text_23">
     <text style="font-size: 10.5px; font-family: 'Liberation Serif', 'Times New Roman', 'STIXGeneral', serif; text-anchor: start" x="10.8" y="117.709951" transform="rotate(-0 10.8 117.709951)">(b) Onset protocol (all main results)</text>

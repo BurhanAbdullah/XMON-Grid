@@ -102,7 +102,7 @@ def figure1():
 def figure3():
     """Layout of the submitted Figure 3 with larger type and the revised onset protocol in panel (b)."""
     d = Diagram(7.0, 2.95); z = 9.4; D2 = "#c4c4c4"
-    d.text(0.05, 0.13, "(a) Flat-start protocol (start-up analysis only)", size=10.5, align="left"); y = 0.34
+    d.text(0.05, 0.13, "(a) Flat-start protocol (start-up analysis)", size=10.5, align="left"); y = 0.34
     d.box("a1", 0.05, y, 1.85, 0.86, ["Calibration", "200 benign cycles,", "flat start"], fill=GR, size=z); d.box("a2", 2.20, y, 1.50, 0.86, ["Reset", "flat-start estimator,", "all detectors"], dash=True, size=z)
     d.box("a3", 4.00, y, 2.95, 0.86, ["60 cycles, scored from $k=0$", "benign, or anomalous throughout", "severity tiers interleaved"], fill=D2, size=z)
     d.arrow([(1.90, y + .43), (2.20, y + .43)]); d.arrow([(3.70, y + .43), (4.00, y + .43)])

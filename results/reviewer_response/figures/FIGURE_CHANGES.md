@@ -6,7 +6,7 @@ All 17 figures of the submission are kept with their numbers. No figure was adde
 |---|---|---|
 | 1 | larger type, spacing (R3-6); calibration box text names the matched thresholds | not applicable |
 | 2 | nothing | nothing |
-| 3 | larger type, spacing (R3-6); box text describes the revised onset protocol | not applicable |
+| 3 | larger type, spacing (R3-6); box text describes the revised onset protocol; panel (a) title no longer says "only" | not applicable |
 | 4 | nothing | onset protocol, one value per sequence, corrected 118-bus state |
 | 5 | axis limits of (a) widened to fit the data | same as 4, five seeds |
 | 6 | lower limit of the precision axis 0.70 to 0.40, so that the curve is not cut off | same as 4, maximum of the composite score per sequence |
@@ -23,4 +23,4 @@ All 17 figures of the submission are kept with their numbers. No figure was adde
 | 17 | nothing | nothing |
 
 Figures 4 to 15 use the original scripts (`make_paper_figures.py`, `make_revision_figures.py` from branch `paper-revision-20261123`) with the
-inputs in `inputs/`, written by `figure_inputs.py`. Figures 1 and 3: `make_diagrams.py` (also writes the .drawio files).
+inputs in `inputs/`, written by `figure_inputs.py`. Figure 14: `inputs/exp3_exp5_current.csv`, copied unchanged from that branch; Figure 16: `latency_repeated.csv` on that branch; Figure 17: `results/paper_final_verified_20260908/current_physical_sanity.csv`. Figures 1 and 3: `make_diagrams.py` (also writes the .drawio files).
