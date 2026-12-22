@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Literature baseline (R2-1): generalised CUSUM of Kurt, Yilmaz and Wang, IEEE TIFS 14(2), 2019
+"""Literature baseline (R2-1), an ADAPTATION and not a faithful reproduction: generalised CUSUM of Kurt, Yilmaz and Wang, IEEE TIFS 14(2), 2019
 (Algorithm 1; accepted manuscript arXiv:1803.00128v2), plus their non-parametric CUSUM benchmark.
 
 What is exact: state and meter model, both Kalman filters, the four per-meter hypotheses with lower bounds

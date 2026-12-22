@@ -2,7 +2,7 @@ name: reviewer-response-evidence
 
 on:
   push:
-    branches: [reviewer-response-evidence]
+    branches: [reviewer-response-evidence, scientific-repair/reference-angle, scientific-repair-angle-ref]
   pull_request:
     branches: [reviewer-response-evidence]
   workflow_dispatch:
@@ -36,3 +36,15 @@ jobs:
 
       - name: Independent verifier
         run: python results/reviewer_response/scripts/verify_composite.py
+
+      - name: Reviewer experiments, rebuild every table from raw data
+        run: |
+          cd results/reviewer_response/scripts
+          for c in "matched_fpr.py evaluate" "paired_comparison.py" "benign_nis_diagnostics.py" "measurement_sets.py evaluate" \
+                   "attacks.py evaluate" "scada_timing.py evaluate" "operating_points.py evaluate"; do python $c; done
+
+      - name: Reviewer experiments, independent verifier (separate implementation, compares with the rebuilt tables)
+        run: python results/reviewer_response/scripts/verify_experiments.py
+
+      - name: Rebuilt tables agree with the committed ones
+        run: python results/reviewer_response/scripts/compare_with_committed.py
