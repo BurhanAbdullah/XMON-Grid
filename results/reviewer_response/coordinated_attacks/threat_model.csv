@@ -1,0 +1,7 @@
+class,attacker_knowledge,attacker_access,objective,constraint,tiers
+sparse_random,none,write access to 3 meters,corrupt measurements,constant offset,"3, 6, 12, 24 meter sd"
+coordinated_region,"true state, exact network","all V, P, Q meters whose value changes",shift the estimate of a connected region,state-consistent,"0.001, 0.002, 0.004, 0.008 rad / p.u."
+coordinated_VP,"true state, exact network",V and P meters only,shift the estimate of a connected region,"Q left unchanged, so not state-consistent",as coordinated_region
+temporal_ramp,"true state, exact network","all V, P, Q meters whose value changes",slow persistent shift,"state-consistent, linear growth over 100 cycles","final 0.005, 0.01, 0.02, 0.04 rad / p.u."
+model_informed,"one-cycle-old operator estimate, impedances with 5 % sd error","all V, P, Q meters whose value changes",shift the estimate of a connected region,consistent with the attacker's own model only,as coordinated_region
+adaptive,"all meter values, exact replica of the EKF and its limits","all V, P, Q meters",largest shift that keeps the replica NIS below its limit,"state-consistent, step-limited","CUSUM-aware (0,1) or NIS-aware (2,3); step cap 0.0005 or 0.002 per cycle"
