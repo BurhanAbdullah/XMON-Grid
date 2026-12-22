@@ -1,0 +1,74 @@
+{
+ "experiment_id": 41,
+ "cases": [
+  "case9",
+  "case14",
+  "case30",
+  "case118"
+ ],
+ "seeds": [
+  2026,
+  2027,
+  2028,
+  2029,
+  2030
+ ],
+ "warmup": 50,
+ "monitored": 200,
+ "onsets": [
+  40,
+  60,
+  80
+ ],
+ "n_cal": 200,
+ "n_val": 100,
+ "n_benign_eval": 200,
+ "n_attack_per_cell": 10,
+ "streams": {
+  "calibration": 0,
+  "validation": 1,
+  "benign_eval": 2,
+  "attack_eval": 3,
+  "control": 4
+ },
+ "stealth_amp": [
+  0.0005,
+  0.001,
+  0.002,
+  0.004
+ ],
+ "ramp_slope": [
+  2e-05,
+  5e-05,
+  0.0001,
+  0.0002
+ ],
+ "voltage_scale": [
+  0.005,
+  0.01,
+  0.02,
+  0.04
+ ],
+ "timing_delta": [
+  0.1,
+  0.2,
+  0.4,
+  0.8
+ ],
+ "outage_fraction": [
+  0.25,
+  0.5,
+  0.75,
+  1.0
+ ],
+ "cycle_targets": [
+  0.01,
+  0.05,
+  0.1
+ ],
+ "sequence_targets": [
+  0.05,
+  0.1
+ ],
+ "storage": "NIS and inter-arrival times, float32"
+}
