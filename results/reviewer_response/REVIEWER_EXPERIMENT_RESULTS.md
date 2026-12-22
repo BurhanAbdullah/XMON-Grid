@@ -39,7 +39,7 @@ Every value is read from the CSV named in its row. Matched threshold = 5 % false
 - 39 of 48 operating points are valid. A 15 % load rise over 20 cycles raises false alarms in 0.535 (NIS) and 0.509 (CUSUM) of the benign sequences. `operating_points/operating_points.csv`, `benign_transitions.csv`
 - Polling at 4 s: the shift at tier 3 is found in 0.800 by NIS and 0.683 by K=2. Holding lost values on the degraded link lowers tier-4 detection to 0.061 (flagged: 1.000). `scada_timing/scada_timing_summary.csv`
 - Redundancy above one does not guarantee observability (M4, 118-bus, 1.21, rank deficient). `measurement_sets/observability_diagnostics.csv`
-- A regional shift that grows over 100 cycles is not detected above the false-alarm level by any detector. `coordinated_attacks/attack_detection_summary.csv`
+- A regional shift that grows over 100 cycles is not reliably detected: at most 0.108 for any detector and amplitude, against 0.051 to 0.072 false alarms. `coordinated_attacks/attack_detection_summary.csv`
 - The Kurt et al. baseline is an adaptation, NOT a faithful reproduction. `literature_baseline/README.md`
 - The earlier v2 outage results for case118 were too favorable (LEAKY tier 1: 1.00, corrected 0.40). `reference_angle_repair/COMPARISON.md`
 
