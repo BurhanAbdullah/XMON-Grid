@@ -1,0 +1,38 @@
+name: reviewer-response-evidence
+
+on:
+  push:
+    branches: [reviewer-response-evidence]
+  pull_request:
+    branches: [reviewer-response-evidence]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  evidence:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Install pinned dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r results/reviewer_protocol_v2/requirements-v2.txt
+
+      - name: Full test suite
+        run: python -m pytest -q tests
+
+      - name: Rerun weight-sensitivity and component analysis from raw data
+        run: python results/reviewer_response/scripts/composite_analysis.py
+
+      - name: Outputs must match committed CSVs byte-for-byte
+        run: git diff --exit-code -- results/reviewer_response/weight_sensitivity results/reviewer_response/component_contribution
+
+      - name: Independent verifier
+        run: python results/reviewer_response/scripts/verify_composite.py
