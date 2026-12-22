@@ -1,0 +1,49 @@
+case,operating_point,converged,max_p_mismatch,max_q_mismatch,vmin,vmax,slack_p_mw,slack_within_limits,n_pv_to_pq,max_angle_deg,valid,reason
+case9,OP0_nominal,True,5.4623e-14,2.37033e-14,0.957621,1.00338,71.9547,True,0,9.66874,True,
+case9,OP1_load070,True,8.99102e-16,1.43856e-14,0.987118,1.0123,49.2084,True,0,6.69075,True,
+case9,OP2_load085,True,1.55831e-15,7.16263e-15,0.972906,1.00805,60.4339,True,0,8.16431,True,
+case9,OP3_load115,True,1.42397e-12,6.24834e-13,0.941107,1,83.8003,True,0,11.2116,True,
+case9,OP4_load130,True,2.64919e-11,1.13258e-11,0.923165,1,96.0088,True,0,12.8023,True,
+case9,OP5_redispatch,True,2.26485e-14,1.42629e-14,0.959087,1.00366,71.9532,True,0,8.31368,True,
+case9,OP6_slackheavy,True,1.08802e-14,1.06581e-14,0.962916,1.00376,119.948,True,0,7.29449,True,
+case9,OP7_reactive,True,5.60219e-13,2.69895e-13,0.931927,1,72.3897,True,0,9.80602,True,
+case9,OP8_nonuniformA,True,3.30846e-14,2.12095e-14,0.960243,1.00184,83.0903,True,0,8.42057,True,
+case9,OP9_nonuniformB,True,7.52731e-14,3.39728e-14,0.955228,1.00093,95.7116,True,0,7.42495,True,
+case9,OP10_load200,True,2.38298e-12,9.50573e-13,0.808633,1,159.979,True,0,21.357,False,"voltage outside [0.90, 1.10]"
+case9,OP11_load320,False,,,,,,False,,,False,power flow did not converge
+case14,OP0_nominal,True,2.01132e-11,1.31575e-10,1.01,1.09,232.393,True,0,16.0336,True,
+case14,OP1_load070,True,2.18731e-12,7.19069e-12,1.01,1.09,159.696,True,0,10.9897,True,
+case14,OP2_load085,True,6.96665e-15,3.84588e-14,1.01,1.09,195.677,True,0,13.4901,True,
+case14,OP3_load115,True,2.5191e-13,3.47e-13,1.01,1.09,269.887,True,1,18.638,True,
+case14,OP4_load130,True,4.4964e-15,1.20182e-14,0.983342,1.06936,308.564,True,4,21.6932,True,
+case14,OP5_redispatch,True,3.87718e-10,3.39741e-10,1.01,1.09,245.08,True,0,16.3013,True,
+case14,OP6_slackheavy,True,1.04243e-10,1.86992e-10,1.01,1.09,240.845,True,0,16.212,True,
+case14,OP7_reactive,True,7.93809e-15,7.61891e-15,1.01,1.09,232.525,True,2,15.9537,True,
+case14,OP8_nonuniformA,True,6.45606e-09,2.61561e-09,1.01,1.09,236.839,True,0,16.1084,True,
+case14,OP9_nonuniformB,True,3.09475e-15,1.13288e-14,1.01,1.09,243.907,True,0,16.0797,True,
+case14,OP10_load200,False,,,,,,False,,,False,power flow did not converge
+case14,OP11_load320,False,,,,,,False,,,False,power flow did not converge
+case30,OP0_nominal,True,9.56997e-10,6.3534e-10,0.960624,1,25.9738,True,0,3.9582,True,
+case30,OP1_load070,True,4.06072e-11,2.82573e-11,0.97407,1,17.6235,True,0,2.71741,True,
+case30,OP2_load085,True,2.26538e-10,1.53499e-10,0.967413,1,21.7341,True,0,3.32985,True,
+case30,OP3_load115,True,3.32158e-09,2.16669e-09,0.953697,1,30.3482,True,0,4.60327,True,
+case30,OP4_load130,True,9.96212e-09,6.3966e-09,0.946624,1,34.8634,True,0,5.26592,True,
+case30,OP5_redispatch,True,6.69282e-10,3.99992e-10,0.962688,1,25.8066,True,0,3.35479,True,
+case30,OP6_slackheavy,True,1.96389e-09,1.45755e-09,0.958039,1,59.8086,True,0,6.49744,True,
+case30,OP7_reactive,True,3.16185e-09,1.80181e-09,0.947525,1,26.5283,True,0,3.82027,True,
+case30,OP8_nonuniformA,True,1.16803e-09,9.78212e-10,0.960883,1,35.4866,True,0,4.69098,True,
+case30,OP9_nonuniformB,True,3.6841e-10,3.62832e-10,0.964872,1,20.7763,True,0,4.07755,True,
+case30,OP10_load200,True,2.42217e-12,1.24993e-12,0.898641,1,57.9631,True,2,8.56899,False,"voltage outside [0.90, 1.10]"
+case30,OP11_load320,False,,,,,,False,,,False,power flow did not converge
+case118,OP0_nominal,True,1.07664e-13,1.58958e-12,0.943,1.05,513.481,True,6,28.7591,True,
+case118,OP1_load070,True,1.33823e-09,1.80031e-09,0.952,1.05,333.282,True,18,19.7977,True,
+case118,OP2_load085,True,1.36327e-11,2.64002e-11,0.94441,1.05,420.539,True,14,24.2184,True,
+case118,OP3_load115,True,2.39738e-12,5.59839e-12,0.941894,1.05,612.751,True,1,33.3997,True,
+case118,OP4_load130,True,2.80443e-10,7.20096e-10,0.933015,1.05,719.803,True,11,38.1381,True,
+case118,OP5_redispatch,True,2.85428e-10,3.41384e-10,0.943,1.05,498.87,True,6,25.1689,True,
+case118,OP6_slackheavy,True,3.6275e-09,8.36725e-09,0.943,1.05,1329.54,False,6,40.4063,False,slack active power outside limits
+case118,OP7_reactive,True,1.00628e-13,1.46304e-12,0.940073,1.05,514.787,True,2,28.8261,True,
+case118,OP8_nonuniformA,True,1.56776e-13,1.6699e-12,0.943348,1.05,494.226,True,9,29.5365,True,
+case118,OP9_nonuniformB,True,6.64802e-13,2.67474e-12,0.943,1.05,484.953,True,7,33.1649,True,
+case118,OP10_load200,True,7.10786e-14,6.68354e-14,0.797189,1.05,1408.59,False,29,65.3118,False,"voltage outside [0.90, 1.10]; slack active power outside limits"
+case118,OP11_load320,False,,,,,,False,,,False,power flow did not converge

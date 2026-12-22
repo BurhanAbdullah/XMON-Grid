@@ -1,0 +1,49 @@
+case,operating_point,p_load_factor,q_load_factor,dispatch_rule,description,total_load_mw,total_load_mvar,valid,reason
+case9,OP0_nominal,1,1,base,published case,315,115,True,
+case9,OP1_load070,0.7,0.7,scaled,"light load, generation scaled with load",220.5,80.5,True,
+case9,OP2_load085,0.85,0.85,scaled,"reduced load, generation scaled with load",267.75,97.75,True,
+case9,OP3_load115,1.15,1.15,scaled,"increased load, generation scaled with load",362.25,132.25,True,
+case9,OP4_load130,1.3,1.3,scaled,"heavy load, generation scaled with load",409.5,149.5,True,
+case9,OP5_redispatch,1,1,shift,30 % of the largest non-slack unit moved to the other non-slack units (to the slack if none),315,115,True,
+case9,OP6_slackheavy,1,1,slack,"all non-slack units reduced by 20 %, slack picks up",315,115,True,
+case9,OP7_reactive,1,1.4,base,reactive demand +40 %,315,161,True,
+case9,OP8_nonuniformA,,,random,"bus loads scaled independently, U(0.75,1.25), draw A",326.5096701,118.7129582,True,
+case9,OP9_nonuniformB,,,random,"bus loads scaled independently, U(0.75,1.25), draw B",339.0697502,123.5986696,True,
+case9,OP10_load200,2,2,scaled,"extreme load, generation scaled with load",630,230,False,"voltage outside [0.90, 1.10]"
+case9,OP11_load320,3.2,3.2,scaled,"beyond-nose stress case, generation scaled with load",,,False,power flow did not converge
+case14,OP0_nominal,1,1,base,published case,259,73.5,True,
+case14,OP1_load070,0.7,0.7,scaled,"light load, generation scaled with load",181.3,51.45,True,
+case14,OP2_load085,0.85,0.85,scaled,"reduced load, generation scaled with load",220.15,62.475,True,
+case14,OP3_load115,1.15,1.15,scaled,"increased load, generation scaled with load",251.85,34.525,True,
+case14,OP4_load130,1.3,1.3,scaled,"heavy load, generation scaled with load",284.7,-42.45,True,
+case14,OP5_redispatch,1,1,shift,30 % of the largest non-slack unit moved to the other non-slack units (to the slack if none),259,73.5,True,
+case14,OP6_slackheavy,1,1,slack,"all non-slack units reduced by 20 %, slack picks up",259,73.5,True,
+case14,OP7_reactive,1,1.4,base,reactive demand +40 %,219,28.9,True,
+case14,OP8_nonuniformA,,,random,"bus loads scaled independently, U(0.75,1.25), draw A",262.8121155,71.74578006,True,
+case14,OP9_nonuniformB,,,random,"bus loads scaled independently, U(0.75,1.25), draw B",268.9531195,71.15566725,True,
+case14,OP10_load200,2,2,scaled,"extreme load, generation scaled with load",,,False,power flow did not converge
+case14,OP11_load320,3.2,3.2,scaled,"beyond-nose stress case, generation scaled with load",,,False,power flow did not converge
+case30,OP0_nominal,1,1,base,published case,189.2,107.2,True,
+case30,OP1_load070,0.7,0.7,scaled,"light load, generation scaled with load",132.44,75.04,True,
+case30,OP2_load085,0.85,0.85,scaled,"reduced load, generation scaled with load",160.82,91.12,True,
+case30,OP3_load115,1.15,1.15,scaled,"increased load, generation scaled with load",217.58,123.28,True,
+case30,OP4_load130,1.3,1.3,scaled,"heavy load, generation scaled with load",245.96,139.36,True,
+case30,OP5_redispatch,1,1,shift,30 % of the largest non-slack unit moved to the other non-slack units (to the slack if none),189.2,107.2,True,
+case30,OP6_slackheavy,1,1,slack,"all non-slack units reduced by 20 %, slack picks up",189.2,107.2,True,
+case30,OP7_reactive,1,1.4,base,reactive demand +40 %,189.2,150.08,True,
+case30,OP8_nonuniformA,,,random,"bus loads scaled independently, U(0.75,1.25), draw A",198.3428242,111.9160231,True,
+case30,OP9_nonuniformB,,,random,"bus loads scaled independently, U(0.75,1.25), draw B",184.1767938,101.2735252,True,
+case30,OP10_load200,2,2,scaled,"extreme load, generation scaled with load",213.28,91.9,False,"voltage outside [0.90, 1.10]"
+case30,OP11_load320,3.2,3.2,scaled,"beyond-nose stress case, generation scaled with load",,,False,power flow did not converge
+case118,OP0_nominal,1,1,base,published case,4202,1439,True,
+case118,OP1_load070,0.7,0.7,scaled,"light load, generation scaled with load",2941.4,1114.6,True,
+case118,OP2_load085,0.85,0.85,scaled,"reduced load, generation scaled with load",3571.7,1296.3,True,
+case118,OP3_load115,1.15,1.15,scaled,"increased load, generation scaled with load",4832.3,1613.7,True,
+case118,OP4_load130,1.3,1.3,scaled,"heavy load, generation scaled with load",5352.1,1483.4,True,
+case118,OP5_redispatch,1,1,shift,30 % of the largest non-slack unit moved to the other non-slack units (to the slack if none),4191.288235,1439,True,
+case118,OP6_slackheavy,1,1,slack,"all non-slack units reduced by 20 %, slack picks up",4210,1393,False,slack active power outside limits
+case118,OP7_reactive,1,1.4,base,reactive demand +40 %,4202,1950.2,True,
+case118,OP8_nonuniformA,,,random,"bus loads scaled independently, U(0.75,1.25), draw A",4182.887066,1435.135559,True,
+case118,OP9_nonuniformB,,,random,"bus loads scaled independently, U(0.75,1.25), draw B",4167.11471,1428.778928,True,
+case118,OP10_load200,2,2,scaled,"extreme load, generation scaled with load",5238,739,False,"voltage outside [0.90, 1.10]; slack active power outside limits"
+case118,OP11_load320,3.2,3.2,scaled,"beyond-nose stress case, generation scaled with load",,,False,power flow did not converge
