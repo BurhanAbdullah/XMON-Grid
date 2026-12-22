@@ -25,7 +25,13 @@ CASE_MODULES = {name: f"pypower.{name}" for name in ("case9", "case14", "case30"
 
 
 def _nominal_state(case_name: str) -> np.ndarray:
-    """Solve the canonical AC power flow and return x=[theta_2..theta_N,V_1..V_N]."""
+    """Solve the canonical AC power flow and return x=[theta_2..theta_N,V_1..V_N].
+
+    compute_h_x fixes theta_1 = 0, so all angles are referenced to bus 1. Until the
+    reference-angle repair this function returned va[1:] without subtracting va[0].
+    That is harmless when bus 1 is the slack bus (cases 9, 14, 30) but wrong for
+    case118 (slack bus 69, theta_1 = 10.97 deg). See docs/REFERENCE_ANGLE_REPAIR.md.
+    """
     if case_name not in CASE_MODULES:
         raise ValueError(f"Unsupported IEEE case: {case_name}")
     from pypower.api import ppoption, runpf
@@ -40,7 +46,7 @@ def _nominal_state(case_name: str) -> np.ndarray:
     bus = np.asarray(solved["bus"], dtype=float)
     va = np.deg2rad(bus[:, 8])
     vm = bus[:, 7]
-    return np.concatenate([va[1:], vm])
+    return np.concatenate([va[1:] - va[0], vm])
 
 
 def _connected_after_removal(branch: np.ndarray, nbus: int, remove_idx: int) -> bool:
