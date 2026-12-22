@@ -1,0 +1,9 @@
+effect,value_used,basis,source,status
+scan interval,"2, 4 and 10 s","Electric-sector SCADA masters commonly issue requests every 2 to 4 s; a complete scan can take 2 to 10 s; NERC requires a design scan rate of no more than 6 s for data used in Reporting ACE","PNNL-17118 (Hadley and Huston, 2007), https://www.energy.gov/sites/prod/files/oeprod/DocumentsandMedia/SSCP_Test_Results.pdf ; SEL technical paper, https://selinc.com/api/download/9992 ; NERC BAL-005-1 R1, https://www.nerc.com/pa/Stand/Reliability%20Standards/BAL-005-1.pdf",sourced
+latency distribution,lognormal,"SCADA latency is modelled with a lognormal (mixture) distribution; the paper gives no parameter values","G. Cheng and Y. Lin, Modeling of SCADA and PMU Measurement Chains, arXiv:2312.02844",form sourced
+latency parameters,"median 0.15 s, log-sd 0.5",No public parameter set was found,author assumption,ASSUMPTION
+scheduling jitter,"Gaussian, sd 0.02 T",No public parameter set was found,author assumption,ASSUMPTION
+packet loss per RTU and scan,"0.1 % (good), 1 % (degraded)",No public parameter set was found,author assumption,ASSUMPTION
+RTU time-out,0.2 s per failed RTU,No public parameter set was found,author assumption,ASSUMPTION
+delayed data,half the loss probability; one scan old,"Random delay of 0 or 1 sample is a published modelling choice for asynchronous state estimation (cited in the source); the probability is assumed","G. Trevorrow, Regression Model Forecasting for Time-Skew Problems in Power System State Estimation, https://par.nsf.gov/servlets/purl/10489999",form sourced; probability ASSUMPTION
+state movement per scan,one estimator Q step per scan,"Keeps the benign process matched to the filter; it is not a load model and does not scale with scan length",author assumption,ASSUMPTION
