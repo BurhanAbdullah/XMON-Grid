@@ -1,0 +1,21 @@
+file,seed,max_rel_difference_corrected,max_rel_difference_historical,produced_from
+matched_fpr calibration,2026,5.13e-08,0.014,corrected
+matched_fpr benign evaluation,2026,4.75e-08,0.0119,corrected
+measurement_sets M1 calibration,2026,4.95e-08,0.0123,corrected
+coordinated_attacks calibration,2026,4.96e-08,0.0161,corrected
+matched_fpr calibration,2027,5.29e-08,0.0139,corrected
+matched_fpr benign evaluation,2027,4.79e-08,0.0148,corrected
+measurement_sets M1 calibration,2027,5.22e-08,0.014,corrected
+coordinated_attacks calibration,2027,4.75e-08,0.0136,corrected
+matched_fpr calibration,2028,5.07e-08,0.0113,corrected
+matched_fpr benign evaluation,2028,4.89e-08,0.0152,corrected
+measurement_sets M1 calibration,2028,4.84e-08,0.0128,corrected
+coordinated_attacks calibration,2028,4.63e-08,0.0154,corrected
+matched_fpr calibration,2029,4.89e-08,0.0115,corrected
+matched_fpr benign evaluation,2029,5.08e-08,0.0186,corrected
+measurement_sets M1 calibration,2029,5.19e-08,0.0166,corrected
+coordinated_attacks calibration,2029,5.02e-08,0.0209,corrected
+matched_fpr calibration,2030,4.74e-08,0.0155,corrected
+matched_fpr benign evaluation,2030,4.95e-08,0.0146,corrected
+measurement_sets M1 calibration,2030,4.83e-08,0.0111,corrected
+coordinated_attacks calibration,2030,4.81e-08,0.0185,corrected

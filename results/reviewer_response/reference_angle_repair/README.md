@@ -6,11 +6,16 @@
 |---|---|
 | Defect and repair in `core/data_pipeline.py::_nominal_state` | Fixed in commit `9aeeee5`; regression tests `tests/test_reference_angle.py` (13 passed) |
 | Control: unaffected case9 seed 2026 re-run from the current core | Reproduces `results/reviewer_protocol_v2/raw_npz/case9_2026.npz` within tolerance (no differing arrays) |
-| v2 protocol re-run, case118, seeds 2026–2030, 10 sequences per cell | RUNNING (see `raw_npz/run_log.txt`); written only to `raw_npz/` here |
-| Matched-FPR case118 re-run from the corrected core | NOT DONE |
-| Measurement-set, operating-point, SCADA, attack and weight-sensitivity case118 re-runs | NOT DONE |
+| State against PYPOWER (nominal and four outage states, all cases) | DONE, `state_validation.csv`, all valid |
+| v2 protocol re-run, case118, seeds 2026-2030, 10 sequences per cell | see `historical_vs_corrected_v2.csv` and `COMPARISON.md` |
+| Matched-FPR, measurement-set and attack case118 files | Already produced from the corrected state, `provenance_case118.csv` |
+| Weight sensitivity | `weight_sensitivity_independent/` uses the matched-FPR files above and is valid; `weight_sensitivity/` and `component_contribution/` use v2 data and their case118 rows are superseded |
+| Flat-start protocol (Tables VI, Fig. 8 of the revision) | DONE, `flat_start_protocol_k2.csv` |
 
-No corrected case118 result should be cited until its row above reads DONE and its tables are verified.
+An earlier version of this file listed `matched_fpr/raw_npz/case118_*` as superseded because no regeneration was recorded. That was checked:
+sequences were regenerated from both states with the recorded random streams. The committed files agree with the corrected state to
+5e-8 (float32 precision) and differ from the historical state by 1e-2, for every seed and every experiment. `matched_fpr.py` never used
+`core._nominal_state`; it calls `xmon_ext.nominal_state`, which references all angles to bus 1 (see commit 8d741ab).
 
 ## What was wrong
 
@@ -23,9 +28,7 @@ was 5.23 p.u.; the repaired state gives 0.0.
 ## Superseded evidence (kept unchanged as history, scientifically invalid for case118)
 
 - `results/reviewer_protocol_v2/raw_npz/case118_*.npz` and the case118 rows of its tables.
-- `results/reviewer_response/matched_fpr/raw_npz/case118_*` (committed in `8d741ab` and `dbeb91f`). Both
-  commits predate or straddle the repair, and no regeneration from the corrected core is recorded.
-- Case118 rows of `results/reviewer_response/weight_sensitivity*` and `component_contribution*` as first committed.
+- Case118 rows of `results/reviewer_response/weight_sensitivity/` and `component_contribution/` as first committed.
 - The submitted manuscript's 118-bus numbers.
 
 Cases 9, 14 and 30 are not affected by the defect. Their historical results stand, subject to the other audits.

@@ -1,0 +1,21 @@
+case,state,converged,bus1_angle_deg,max_angle_error_rad,max_voltage_error,max_p_injection_error,max_q_injection_error,max_complex_balance_error,valid
+case9,nominal (core),True,0,0,0,5.4623e-14,2.37033e-14,4.29398e-15,True
+case9,outage f=0.25,True,0,0,0,5.39568e-14,2.29261e-14,1.07025e-14,True
+case9,outage f=0.5,True,0,0,0,5.35127e-14,2.35922e-14,7.18585e-15,True
+case9,outage f=0.75,True,0,0,0,9.24816e-14,5.82867e-14,8.26073e-15,True
+case9,outage f=1.0,True,0,0,0,1.23806e-10,6.46099e-11,5.02127e-15,True
+case14,nominal (core),True,0,0,0,2.01132e-11,1.31576e-10,5.61349e-15,True
+case14,outage f=0.25,True,0,0,0,1.98452e-15,7.54206e-15,9.51073e-15,True
+case14,outage f=0.5,True,0,0,0,3.73035e-13,1.1509e-12,2.85749e-15,True
+case14,outage f=0.75,True,0,0,0,5.38432e-10,1.58786e-09,6.41922e-15,True
+case14,outage f=1.0,True,0,0,0,1.63457e-09,2.16805e-09,4.25273e-15,True
+case30,nominal (core),True,0,0,0,9.56997e-10,6.3534e-10,1.25728e-14,True
+case30,outage f=0.25,True,0,0,0,9.59355e-10,6.31964e-10,7.64193e-15,True
+case30,outage f=0.5,True,0,0,0,9.67502e-10,6.28869e-10,6.66309e-15,True
+case30,outage f=0.75,True,0,0,0,1.00284e-09,6.34361e-10,8.24554e-15,True
+case30,outage f=1.0,True,0,0,0,1.37729e-09,3.77777e-09,1.44339e-14,True
+case118,nominal (core),True,10.9727,1.11022e-16,0,9.53915e-14,1.50526e-12,5.57608e-14,True
+case118,outage f=0.25,True,10.8817,0,0,1.01518e-13,1.49826e-12,5.60826e-14,True
+case118,outage f=0.5,True,10.7467,0,0,1.12458e-13,1.46326e-12,6.30922e-14,True
+case118,outage f=0.75,True,10.5269,0,0,1.12021e-13,1.48427e-12,4.28897e-14,True
+case118,outage f=1.0,True,10.1078,0,0,1.29525e-13,1.5473e-12,4.48668e-14,True

@@ -1,0 +1,5 @@
+group,hits,n,rate
+branch_outage,151,160,0.94375
+fdia,82,160,0.5125
+load_shift,145,160,0.90625
+stealth_drift,84,160,0.525
