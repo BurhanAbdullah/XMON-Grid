@@ -14,6 +14,8 @@
 | R2-8, R3-1, R3-4 | fusion | `matched_fpr/matched_fpr_paired_differences.csv` |
 | R3-3 | sparse, coordinated, adaptive attacks | `coordinated_attacks/*.csv` |
 | R3-6 | figures | `figures/`, `figures/FIGURE_CHANGES.md`, `scripts/make_diagrams.py`, `scripts/make_paper_figures.py`, `scripts/make_revision_figures.py` |
+| R2-1 | published baseline on the AC data | `kurt_ac_baseline/kurt_ac_detection.csv`, `scripts/kurt_ac_baseline.py` |
+| R2-5 | main comparison at SCADA timing | `scada_main_comparison/summary.csv`, `scripts/scada_main_comparison.py` |
 
 Not performed: field data, hardware in the loop, transfer of thresholds between networks, attacks optimised against all detectors, exact numerical
 reproduction of Kurt et al. (meter list not published), baselines for Huang, Manandhar and Ashok (full algorithms not verified).

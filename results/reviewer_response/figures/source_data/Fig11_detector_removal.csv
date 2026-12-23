@@ -1,7 +1,7 @@
-Configuration,F1,Recall,FPR,MCC
-A. Full XMON-Grid (K=2 Quorum),0.7944969905417026,0.721875,0.07625,0.6670828984493201
-"B. XMON-Grid w/o NIS (CUSUM & Jitter, K=2/2)",0.0,0.0,0.0,0.0
-"C. XMON-Grid w/o CUSUM (NIS & Jitter, K=2/2)",0.0,0.0,0.0,0.0
-"D. XMON-Grid w/o Jitter (NIS & CUSUM, K=2/2)",0.7944969905417026,0.721875,0.07625,0.6670828984493201
-E. XMON-Grid w/o Sequential Accumulation (Memoryless CUSUM Quorum),0.7299703264094956,0.5765625,0.0025,0.6522564029004214
-F. XMON-Grid w/o Quorum Fusion (Continuous S_comp > per-case tau_comp),0.7074663402692778,0.903125,0.52,0.4117322170272016
+Configuration,Recall,FPR
+A. Full XMON-Grid (K=2 Quorum),0.721875,0.07625
+"B. XMON-Grid w/o NIS (CUSUM & Jitter, K=2/2)",0.0,0.0
+"C. XMON-Grid w/o CUSUM (NIS & Jitter, K=2/2)",0.0,0.0
+"D. XMON-Grid w/o Jitter (NIS & CUSUM, K=2/2)",0.721875,0.07625
+E. XMON-Grid w/o Sequential Accumulation (Memoryless CUSUM Quorum),0.5765625,0.0025
+F. XMON-Grid w/o Quorum Fusion (Continuous S_comp > per-case tau_comp),0.903125,0.52

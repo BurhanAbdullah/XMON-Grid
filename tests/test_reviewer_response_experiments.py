@@ -155,3 +155,31 @@ def test_realized_false_alarms_match_raw_evaluation_data():
             q = t[(t.case == case) & (t.seed == seed) & (t.detector == "NIS") & (t.target_type == "per_sequence") & (t.nominal_target == 0.05)].threshold.iloc[0]
             k += sum((x[i, [40, 60, 80][i % 3]:] > q).any() for i in range(len(x)))
         assert k == r.loc[(case, "NIS")].n_false_alarms
+
+
+def test_scada_main_comparison_keeps_electrical_results():
+    """R2-5: with SCADA timing the NIS and CUSUM counts equal those of the main comparison (same NIS data and thresholds)."""
+    a = pd.read_csv(os.path.join(RR, "scada_main_comparison", "detection_per_seed.csv"))
+    b = pd.read_csv(os.path.join(RR, "matched_fpr", "matched_fpr_evaluation.csv"))
+    b = b[(b.target_type == "per_sequence") & (b.nominal_target == 0.05)]
+    k = ["case", "seed", "class", "tier", "detector"]
+    for d in ("NIS", "CUSUM"):
+        y = b[b.detector == d].set_index(k).n_detected
+        for _, g in a[a.detector == d].groupby("scan_interval_s"):
+            x = g.set_index(k).n_detected
+            assert len(x) == len(y) == 480 and (x.sort_index() == y.sort_index()).all()
+
+
+def test_kurt_ac_baseline_counts_from_raw_statistics():
+    """R2-1: counts recomputed from the stored statistic with an independent quantile and loop; same NIS as the main comparison."""
+    d = pd.read_csv(os.path.join(RR, "kurt_ac_baseline", "kurt_ac_detection.csv"))
+    assert sorted(d.case.unique()) == ["case14", "case30", "case9"] and d.nis_max_rel_diff.max() < 1e-6
+    on = [40, 60, 80]
+    for (case, seed), g in d.groupby(["case", "seed"]):
+        r = np.load(os.path.join(RR, "kurt_ac_baseline", "raw_npz", f"{case}_{seed}.npz")); e = np.load(os.path.join(RR, "matched_fpr", "raw_npz", f"{case}_{seed}_eval.npz"))
+        th = sorted(float(r["cal"][i, on[i % 3]:].max()) for i in range(200))[189]
+        assert abs(th / g.threshold.iloc[0] - 1) < 1e-6
+        assert sum(float(r["ben"][i, on[i % 3]:].max()) > th for i in range(200)) == g.n_false_alarms.iloc[0]
+        hit = np.array([float(r["att"][i, o:].max()) > th for i, o in enumerate(e["att_onset"])]); names = [str(x) for x in e["classes"]]
+        for q in g.itertuples():
+            assert hit[(e["att_cls"] == names.index(q[3])) & (e["att_tier"] == q.tier)].sum() == q.n_detected

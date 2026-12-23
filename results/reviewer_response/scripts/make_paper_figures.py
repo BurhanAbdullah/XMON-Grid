@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """ORIGINAL plotting script (branch paper-revision-20261123). Changed for the revision: input paths, the sample counts and two class names
-in the labels, and the source of Figure 8. Style, size, axes and layout are unchanged. Figures 2 and 17 are not regenerated.
+in the labels, and the source of Figure 8. Style, size, axes and layout are unchanged. F1-score and precision were removed from Figures 4, 6(b), 7 and 11(a) (R2-7a). Figures 2 and 17 are not regenerated.
 
 Sources (all committed in the repository):
   results/paper_final_verified_20260908/comparative_results.csv   Figs. 4 and 12 (primary seed, constituents)
@@ -42,12 +42,12 @@ cr = pd.read_csv(f"{RES}/comparative_results.csv"); cr["key"] = cr.Method.str.sp
 sel = [("NIS Standalone", "NIS"), ("CUSUM Standalone", "Sequential\nmonitor"), ("Jitter Standalone", "Jitter"),
        ("Sequential-Only Detector", "Leaky\naccumulator"), ("XMON-Grid K=1 (Sensitivity Mode)", "Quorum\n$K=1$"),
        ("XMON-Grid K=2 (Strict Majority)", "Quorum\n$K=2$")]
-t4 = cr.set_index("key").loc[[s for s, _ in sel], ["F1", "Recall", "FPR"]].reset_index()
+t4 = cr.set_index("key").loc[[s for s, _ in sel], ["Recall", "FPR"]].reset_index()
 fig, ax = plt.subplots(figsize=(8.0, 3.6)); x = np.arange(len(sel)); w = 0.27
-for i, (m, st) in enumerate(zip(["F1", "Recall", "FPR"], BARS)):
-    ax.bar(x + (i - 1) * w, t4[m], w, label=m if m != "F1" else "F1-score", lw=0.8, **st)
+for i, (m, st) in enumerate(zip(["Recall", "FPR"], BARS[1:])):
+    ax.bar(x + (i - 0.5) * w, t4[m], w, label=m, lw=0.8, **st)
 ax.set_xticks(x); ax.set_xticklabels([l for _, l in sel]); ax.set_ylim(0, 1.08); ax.set_ylabel("Metric value")
-ax.legend(loc="upper center", bbox_to_anchor=(0.5, 1.14), ncol=3, frameon=False); ax.grid(axis="x", visible=False)
+ax.legend(loc="upper center", bbox_to_anchor=(0.5, 1.14), ncol=2, frameon=False); ax.grid(axis="x", visible=False)
 fig.tight_layout(); save(fig, "Fig04_constituents", t4)
 
 # ---------------- Fig. 6: ROC and PR of S_comp, primary seed (all cases pooled)
@@ -56,9 +56,10 @@ A_roc = roc_auc_score(p.y_true, p.s_comp); A_pr = auc(rc, pr); prev = p.y_true.m
 fig, (a1, a2) = plt.subplots(1, 2, figsize=(8.0, 3.3))
 a1.plot(fpr, tpr, "k-", lw=1.4, label=f"$S_{{comp}}$ (AUC = {A_roc:.4f})"); a1.plot([0, 1], [0, 1], "--", color="gray", lw=1, label="Chance")
 a1.set_xlabel("False-positive rate"); a1.set_ylabel("True-positive rate"); a1.set_title("(a) ROC curve"); a1.legend(loc="lower right")
-a2.plot(rc, pr, "k-", lw=1.4, label=f"$S_{{comp}}$ (PR-AUC = {A_pr:.4f})"); a2.axhline(prev, ls="--", color="gray", lw=1, label=f"Prevalence = {prev:.2f}")
-a2.set_xlabel("Recall"); a2.set_ylabel("Precision"); a2.set_ylim(0.4, 1.02); a2.set_title("(b) Precision–recall curve"); a2.legend(loc="lower left")
-fig.tight_layout(); save(fig, "Fig06_roc_pr", pd.DataFrame(dict(metric=["ROC_AUC", "PR_AUC_trapezoid", "prevalence"], value=[A_roc, A_pr, prev])))
+th = np.linspace(p.s_comp.min(), p.s_comp.max(), 300); y1, y0 = p.s_comp[p.y_true == 1].values, p.s_comp[p.y_true == 0].values
+a2.plot(th, [(y1 > t).mean() for t in th], "k-", lw=1.4, label="Recall"); a2.plot(th, [(y0 > t).mean() for t in th], "--", color="gray", lw=1.4, label="False-positive rate")
+a2.set_xlabel("Threshold on $S_{comp}$"); a2.set_ylabel("Rate"); a2.set_title("(b) Rates versus threshold"); a2.legend(loc="upper right")
+fig.tight_layout(); save(fig, "Fig06_roc_pr", pd.DataFrame(dict(metric=["ROC_AUC"], value=[A_roc])))
 
 # ---------------- Fig. 7: K=2 by topology, primary seed
 def met(y, a):
@@ -66,12 +67,12 @@ def met(y, a):
     prc = tp / (tp + fp) if tp + fp else 0; r = tp / (tp + fn); return dict(F1=2 * prc * r / (prc + r) if prc + r else 0, Recall=r, FPR=fp / (fp + tn))
 t7 = pd.DataFrame([dict(case=c, **met(p[p.case == c].y_true.values, p[p.case == c].d_k2.values)) for c in CASES])
 fig, ax = plt.subplots(figsize=(8.0, 3.5)); x = np.arange(4)
-for i, (m, st) in enumerate(zip(["F1", "Recall", "FPR"], BARS)):
-    b = ax.bar(x + (i - 1) * w, t7[m], w, label=m if m != "F1" else "F1-score", lw=0.8, **st)
+for i, (m, st) in enumerate(zip(["Recall", "FPR"], BARS[1:])):
+    b = ax.bar(x + (i - 0.5) * w, t7[m], w, label=m, lw=0.8, **st)
     if m == "FPR":
-        for xi, v in zip(x, t7[m]): ax.annotate(f"{v:.3f}", (xi + w, v), textcoords="offset points", xytext=(0, 3), ha="center", fontsize=8.5)
+        for xi, v in zip(x, t7[m]): ax.annotate(f"{v:.3f}", (xi + 0.5 * w, v), textcoords="offset points", xytext=(0, 3), ha="center", fontsize=8.5)
 ax.set_xticks(x); ax.set_xticklabels([CN[c] for c in CASES]); ax.set_ylim(0, 1.08); ax.set_ylabel("Metric value ($N=360$ per case)")
-ax.legend(loc="upper center", bbox_to_anchor=(0.5, 1.14), ncol=3, frameon=False); ax.grid(axis="x", visible=False)
+ax.legend(loc="upper center", bbox_to_anchor=(0.5, 1.14), ncol=2, frameon=False); ax.grid(axis="x", visible=False)
 fig.tight_layout(); save(fig, "Fig07_topology", t7)
 
 # ---------------- Fig. 8: fraction of five seeds alarmed at each benign cycle index, K=2 and NIS
@@ -104,12 +105,12 @@ for name, key, groups, ylab, st in [("Fig09_class_recall", "scenario", cls, "Rec
 # ---------------- Fig. 11: exploratory detector removal A-F, primary seed (ablation_results.csv)
 ab = pd.read_csv(f"{RES}/ablation_results.csv"); ab["cfg"] = ab.Configuration.str[0]
 fig, (a1, a2) = plt.subplots(1, 2, figsize=(8.0, 2.9))
-for ax, m, st, ttl, yl in [(a1, "F1", BARS[0], "(a) F1-score", "F1-score"), (a2, "FPR", BARS[1], "(b) False-positive rate", "False-positive rate")]:
+for ax, m, st, ttl, yl in [(a1, "Recall", BARS[0], "(a) Recall", "Recall"), (a2, "FPR", BARS[1], "(b) False-positive rate", "False-positive rate")]:
     ax.bar(ab.cfg, ab[m], 0.6, lw=0.8, **st)
     for xi, v in zip(ab.cfg, ab[m]): ax.annotate(f"{v:.3f}", (xi, v), textcoords="offset points", xytext=(0, 2), ha="center", fontsize=8)
     ax.set_title(ttl); ax.set_xlabel("Configuration"); ax.set_ylabel(yl); ax.grid(axis="x", visible=False)
 a1.set_ylim(0, 1.1); a2.set_ylim(0, ab.FPR.max() * 1.2)
-fig.tight_layout(); save(fig, "Fig11_detector_removal", ab[["Configuration", "F1", "Recall", "FPR", "MCC"]])
+fig.tight_layout(); save(fig, "Fig11_detector_removal", ab[["Configuration", "Recall", "FPR"]])
 
 # ---------------- Fig. 12: recall versus FPR of the constituents, primary seed (comparative_results.csv)
 mk = [("NIS Standalone", "NIS", "o", "white"), ("CUSUM Standalone", "Sequential monitor", "s", "white"), ("Jitter Standalone", "Jitter", "^", "white"),

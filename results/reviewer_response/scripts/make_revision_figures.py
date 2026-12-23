@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""ORIGINAL plotting script (branch paper-revision-20261123); only the class names of Figure 13 and the axis limits of Figure 5 were adapted.
+"""ORIGINAL plotting script (branch paper-revision-20261123); only the class names of Figure 13 and the axis limits of Figure 5 were adapted, and the F1-score was removed from Figure 14 (R2-7a).
 Figures added or regenerated in the revision. Grayscale, STIX serif, 300 dpi PNG plus PDF.
 Every plotted value is read from a CSV written by the analysis scripts (source data saved next to each figure).
 Usage: python make_revision_figures.py <ana_dir> <exp_out_dir> <fig_dir> [which ...]"""
@@ -77,12 +77,11 @@ if want("noise"):
     xs = sorted(n.param.unique()); xi = {v: i for i, v in enumerate(xs)}
     for s, ls, fc in [(2026, "-", "white"), (2027, "--", "#7f7f7f")]:
         g = n[n.seed == s].sort_values("param"); x = [xi[v] for v in g.param]
-        a1.plot(x, g.F1, ls=ls, marker="o", color="black", mfc=fc, ms=5, lw=1.1, label=f"F1, seed {s}")
-        a1.plot(x, g.Recall, ls=ls, marker="s", color="#666666", mfc=fc, ms=5, lw=1.1, label=f"Recall, seed {s}")
+        a1.plot(x, g.Recall, ls=ls, marker="s", color="#666666", mfc=fc, ms=5, lw=1.1, label=f"Seed {s}")
         a2.plot(x, g.FPR, ls=ls, marker="^", color="black", mfc=fc, ms=5.5, lw=1.1, label=f"Seed {s}")
     for a in (a1, a2):
         a.set_xticks(range(len(xs))); a.set_xticklabels([f"{v:g}" for v in xs]); a.set_xlabel("Added measurement noise $\\sigma$ (p.u.)")
-    a1.set_ylabel("Metric value"); a1.set_title("(a) F1-score and recall"); a2.set_ylabel("False-positive rate"); a2.set_ylim(-0.04, 1.05)
+    a1.set_ylabel("Recall"); a1.set_title("(a) Recall"); a2.set_ylabel("False-positive rate"); a2.set_ylim(-0.04, 1.05)
     a2.set_title("(b) False-positive rate")
     a1.legend(loc="upper center", bbox_to_anchor=(0.5, -0.3), ncol=2, frameon=False); a2.legend(loc="upper center", bbox_to_anchor=(0.5, -0.3), ncol=2, frameon=False)
     fig.tight_layout(); save(fig, "Fig_noise", n)
