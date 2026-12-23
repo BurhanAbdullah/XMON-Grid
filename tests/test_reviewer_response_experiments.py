@@ -183,3 +183,12 @@ def test_kurt_ac_baseline_counts_from_raw_statistics():
         hit = np.array([float(r["att"][i, o:].max()) > th for i, o in enumerate(e["att_onset"])]); names = [str(x) for x in e["classes"]]
         for q in g.itertuples():
             assert hit[(e["att_cls"] == names.index(q[3])) & (e["att_tier"] == q.tier)].sum() == q.n_detected
+
+
+def test_outage_detection_depends_on_network():
+    """R2-4d: Tier 1 outage values quoted for the 118-bus case at matched thresholds and the average over networks."""
+    b = pd.read_csv(os.path.join(RR, "matched_fpr", "matched_fpr_evaluation.csv"))
+    b = b[(b.target_type == "per_sequence") & (b.nominal_target == 0.05) & (b["class"] == "outage") & (b.tier == 0)]
+    for d, one, mean in (("NIS", 18, 140), ("CUSUM", 30, 162), ("LEAKY", 31, 164), ("K2", 28, 159)):
+        x = b[b.detector == d]
+        assert x[x.case == "case118"].n_detected.sum() == one and x.n_detected.sum() == mean
