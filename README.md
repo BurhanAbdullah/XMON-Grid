@@ -2,6 +2,13 @@
 
 ## Sequential Innovation Accumulation and Cross-Layer Quorum Consensus for Topology-Attack Detection in SCADA-Monitored Transmission Systems
 
+> **Revised manuscript (Frontiers in Energy Research, 2081876), "Sequential NIS Monitoring for Persistent Anomaly Detection in AC State Estimation".**
+> The code, raw data and tables of the revision are in [`results/reviewer_response`](results/reviewer_response/README.md) on the branch
+> `scientific-repair-angle-ref`. Use Python 3.13 and `results/reviewer_protocol_v2/requirements-v2.txt`, then run
+> `python -m pytest -q tests` and `python results/reviewer_response/scripts/verify_experiments.py`.
+> The 118-bus results of earlier branches, including those behind the first submission, used a starting state with a wrong angle reference and
+> are superseded; see `docs/REFERENCE_ANGLE_REPAIR.md`. The sections below describe earlier versions of the project.
+
 This repository contains the research implementation, benchmark generation code, validation tests, and manuscript source for XMON-Grid.
 
 ### Scientific scope
